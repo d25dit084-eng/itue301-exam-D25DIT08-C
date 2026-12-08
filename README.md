@@ -1,6 +1,6 @@
 # SwiftParcel - Courier Booking & Tracking System
 
-**Roll no.:** D25DIT084 · **Repository:** https://github.com/d25dit084-eng/ITUE301_PRAC_SET_A
+**Roll no.:** D25DIT084 · **Repository:** https://github.com/d25dit084-eng/itue301-exam-D25DIT08-C
 
 ITUE301 practical examination (roll no. D25DIT084, Set A). Customers book and track parcels, delivery agents move parcels through the delivery flow, and hub data is served from an in-memory cache.
 

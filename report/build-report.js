@@ -79,7 +79,7 @@ ${figs}
 <h2 class="pb">6. Final verification</h2>
 <p>End-to-end API checks (<code>backend/test/smoke.js</code>) cover registration, role forcing, login, 401/403, validation, inactive hub rejection, charge rule, cancel rules, forward-only status moves, cache MISS/HIT and invalidation, and the 404 handler. Output:</p>
 <pre>${esc(read('docs/evidence/api-smoke-test.txt'))}</pre>
-<p><b>GitHub repository:</b> https://github.com/d25dit084-eng/ITUE301_PRAC_SET_A<br><b>Final commit SHA:</b> ${sha}</p>
+<p><b>GitHub repository:</b> https://github.com/d25dit084-eng/itue301-exam-D25DIT08-C<br><b>Final commit SHA:</b> ${sha}</p>
 <table><tr><th>Commit</th><th>Date (IST)</th><th>Message</th></tr>${log.map(([h, d, m]) => `<tr><td>${h}</td><td>${d.slice(0, 16).replace('T', ' ')}</td><td>${esc(m)}</td></tr>`).join('')}</table>
 <p>Run: backend <code>cd backend &amp;&amp; npm install &amp;&amp; npm run seed &amp;&amp; npm start</code>; frontend <code>cd frontend &amp;&amp; npm install &amp;&amp; npm run dev</code>.</p>
 </body></html>`;
