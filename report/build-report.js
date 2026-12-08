@@ -13,7 +13,7 @@ const shots = [
   ['01-my-parcels', 'MyParcelsPage in the browser: multiple ParcelCards, coloured status badges and the status filter.'],
   ['02-post-parcel-201', 'POST /api/v1/parcels returning HTTP 201 with the server-generated trackingId.'],
   ['03-error-handling', 'Task 4 error handling: HTTP 400/409 with a meaningful JSON error message.'],
-  [['04a-build-output', '04b-network-slow3g'], 'Production build output showing the separate AgentPanel chunk (top), and the DevTools Network tab on Slow 3G loading that chunk only when /agent is opened (bottom).'],
+  [['04a-build-output', '04b-network-slow3g'], 'Production build output showing the separate AgentPanel chunk (top), and the DevTools Network tab using the 3G preset (the current Chrome name for Slow 3G) with Disable cache on, loading that chunk only when /agent is opened (bottom).'],
   ['05-cache-miss-hit', 'GET /api/v1/hubs: X-Cache MISS followed by X-Cache HIT.'],
   ['06-notify-console', 'Backend console: POST request log line appears before [NOTIFY] done.'],
   ['07-mongodb-compass', 'MongoDB Compass: saved Parcel document in the parcels collection.'],
@@ -23,9 +23,10 @@ const bases = (b) => (Array.isArray(b) ? b : [b]);
 const missing = shots.flatMap(([b]) => bases(b)).filter((b) => !find(b));
 const mime = (f) => (f.endsWith('.png') ? 'png' : f.endsWith('.webp') ? 'webp' : 'jpeg');
 const figs = shots.map(([b, cap], i) => {
-  const f = find(b);
-  if (!f) return '';
-  return `<figure><img src="data:image/${mime(f)};base64,${fs.readFileSync(f).toString('base64')}"><figcaption>Figure ${i + 1}. ${cap}</figcaption></figure>`;
+  const files = bases(b).map((x) => find(x));
+  if (files.some((f) => !f)) return '';
+  const imgs = files.map((f) => `<img src="data:image/${mime(f)};base64,${fs.readFileSync(f).toString('base64')}">`).join('');
+  return `<figure>${imgs}<figcaption>Figure ${i + 1}. ${cap}</figcaption></figure>`;
 }).join('\n');
 
 const css = `body{font-family:Segoe UI,Arial,sans-serif;color:#1f2937;font-size:11pt;line-height:1.45}
