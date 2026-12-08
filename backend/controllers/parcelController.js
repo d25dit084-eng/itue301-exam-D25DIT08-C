@@ -48,7 +48,7 @@ exports.myParcels = async (req, res) => {
 
 // GET /parcels (agent) - all parcels for the agent panel
 exports.allParcels = async (req, res) => {
-  const parcels = await Parcel.find().sort({ createdAt: -1 }).populate('originHubId', 'name city');
+  const parcels = await Parcel.find().sort({ createdAt: -1 }).populate('originHubId', 'name city').populate('customerId', 'name email');
   res.json({ success: true, parcels });
 };
 

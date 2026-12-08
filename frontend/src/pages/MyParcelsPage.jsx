@@ -4,6 +4,8 @@ import { api } from '../api/client.js';
 import { useAuth } from '../context/AuthContext.jsx';
 import ParcelCard from '../components/ParcelCard.jsx';
 import { STATUSES } from '../utils.js';
+import Icon from '../components/Icons.jsx';
+import StatCard from '../components/StatCard.jsx';
 
 export default function MyParcelsPage() {
   const { token, logout } = useAuth();
@@ -47,17 +49,38 @@ export default function MyParcelsPage() {
   // derived at render time; full array stays in state
   const visible = filter === 'All' ? parcels : parcels.filter((p) => p.status === filter);
 
+  const count = (st) => parcels.filter((p) => p.status === st).length;
+
   return (
     <main className="page">
+      <span className="eyebrow"><Icon name="box" size={14} />My Parcels</span>
       <div className="page-head">
-        <h1>My parcels</h1>
-        <label className="inline">Status
-          <select value={filter} onChange={(e) => setFilter(e.target.value)}>
-            <option>All</option>
-            {STATUSES.map((s) => <option key={s}>{s}</option>)}
-          </select>
+        <div>
+          <h1>My <em>Parcels</em></h1>
+          <p>Track and manage all your parcels in one place.</p>
+        </div>
+        <label className="toolbar">
+          <span className="sr-only">Filter by status</span>
+          <span className="input-wrap">
+            <Icon name="filter" size={17} />
+            <select value={filter} onChange={(e) => setFilter(e.target.value)} aria-label="Status">
+              <option value="All">All</option>
+              {STATUSES.map((s) => <option key={s} value={s}>{s}</option>)}
+            </select>
+            <Icon name="chevron" size={16} />
+          </span>
         </label>
       </div>
+      {!loading && !error && (
+        <div className="stats">
+          <StatCard icon="clipboard" label="Total" value={parcels.length} />
+          <StatCard icon="box" tone="blue" label="Booked" value={count('booked')} />
+          <StatCard icon="truck" tone="amber" label="In Transit" value={count('in-transit')} />
+          <StatCard icon="send" tone="purple" label="Out for Delivery" value={count('out-for-delivery')} />
+          <StatCard icon="check" tone="green" label="Delivered" value={count('delivered')} />
+          <StatCard icon="xcircle" tone="red" label="Cancelled" value={count('cancelled')} />
+        </div>
+      )}
       {notice && <p className="success" role="status">{notice}</p>}
       {loading && <p className="loading" role="status">Loading your parcels…</p>}
       {!loading && error && <p className="error" role="alert">{error}</p>}

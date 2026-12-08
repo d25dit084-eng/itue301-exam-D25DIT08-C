@@ -83,6 +83,8 @@ Network log showing the chunk is requested only after opening `/agent`: `docs/ev
 
 Interpretation: the main bundle does not shrink here (it is ~0.5 kB larger because of `lazy`/`Suspense`) since AgentPanel is only 1.58 kB. The benefit is the mechanism itself: the agent code is now split into its own chunk, so customers never download it, and a larger agent panel would not increase the main bundle.
 
+After the ivory/forest-green UI redesign (shared CSS variables, inline SVG icons, no new dependencies) the production build is: main bundle 283.39 kB (89.32 kB gzip), `AgentPanel-*.js` 6.77 kB (2.17 kB gzip) still emitted as its own lazy chunk. The table above was measured on the earlier UI and is kept as the before/after evidence for lazy loading.
+
 ## Task 4 - Database error mapping (examples from the real API)
 | Case | Response |
 |---|---|

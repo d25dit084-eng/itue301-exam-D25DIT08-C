@@ -1,9 +1,23 @@
-import { Link, NavLink, useNavigate } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { NavLink, useNavigate } from 'react-router-dom';
 import { useAuth } from '../context/AuthContext.jsx';
+import Logo from './Logo.jsx';
+import Icon from './Icons.jsx';
 
+// Top nav for signed-in customers. Login has no nav; the agent panel has its own sidebar.
 export default function NavBar() {
   const { token, customer, role, logout } = useAuth();
   const navigate = useNavigate();
+  const [open, setOpen] = useState(false);
+  const ref = useRef(null);
+
+  useEffect(() => {
+    const close = (e) => { if (ref.current && !ref.current.contains(e.target)) setOpen(false); };
+    document.addEventListener('mousedown', close);
+    return () => document.removeEventListener('mousedown', close);
+  }, []);
+
+  if (!token || role !== 'customer') return null;
 
   const handleLogout = () => {
     logout();
@@ -12,23 +26,24 @@ export default function NavBar() {
 
   return (
     <header className="navbar">
-      <Link to={!token ? '/' : role === 'agent' ? '/agent' : '/my-parcels'} className="brand">📦 SwiftParcel</Link>
-      <nav>
-        {!token && <NavLink to="/">Login</NavLink>}
-        {token && role === 'customer' && (
-          <>
-            <NavLink to="/book">Book Parcel</NavLink>
-            <NavLink to="/my-parcels">My Parcels</NavLink>
-          </>
-        )}
-        {token && role === 'agent' && <NavLink to="/agent">Agent Panel</NavLink>}
+      <Logo to="/my-parcels" />
+      <nav aria-label="Main">
+        <NavLink to="/book"><Icon name="send" size={17} />Book Parcel</NavLink>
+        <NavLink to="/my-parcels"><Icon name="box" size={17} />My Parcels</NavLink>
       </nav>
-      {token && (
-        <div className="nav-user">
-          <span>{customer?.name} <small>({role})</small></span>
-          <button className="btn btn-ghost" onClick={handleLogout}>Logout</button>
-        </div>
-      )}
+      <div className="user-menu" ref={ref}>
+        <button className="user-btn" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(!open)}>
+          <span className="avatar">{customer?.name?.[0] || '?'}</span>
+          <span className="uname">{customer?.name}</span>
+          <Icon name="chevron" size={16} />
+        </button>
+        {open && (
+          <div className="menu" role="menu">
+            <small>{customer?.email}</small>
+            <button role="menuitem" onClick={handleLogout}><Icon name="logout" size={17} />Logout</button>
+          </div>
+        )}
+      </div>
     </header>
   );
 }

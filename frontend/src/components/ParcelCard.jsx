@@ -1,33 +1,30 @@
-// Presentational: receives data + onCancel callback, never calls the API.
-const STATUS_COLORS = {
-  booked: '#60a5fa',
-  'in-transit': '#facc15',
-  'out-for-delivery': '#a78bfa',
-  delivered: '#4ade80',
-  cancelled: '#f87171',
-};
+import Icon from './Icons.jsx';
+import StatusPill from './StatusPill.jsx';
 
+// Presentational: receives data + onCancel callback, never calls the API.
 export default function ParcelCard({ trackingId, destinationCity, weightKg, serviceType, status, charge, onCancel }) {
   return (
     <article className="card parcel-card">
       <div className="parcel-top">
-        <h3>{trackingId}</h3>
-        <span className="pill" style={{ "--c": STATUS_COLORS[status] || "#6b7280" }}>{status}</span>
+        <h3><Icon name="box" size={18} />{trackingId}</h3>
+        <StatusPill status={status} />
       </div>
       <dl>
-        <div><dt>Destination</dt><dd>{destinationCity}</dd></div>
-        <div><dt>Weight</dt><dd>{weightKg} kg</dd></div>
+        <div><dt><Icon name="pin" size={16} />Destination</dt><dd>{destinationCity}</dd></div>
+        <div><dt><Icon name="scale" size={16} />Weight</dt><dd>{weightKg} kg</dd></div>
         <div>
-          <dt>Service</dt>
+          <dt><Icon name="layers" size={16} />Service</dt>
           <dd>
-            {serviceType}
+            <span style={{ textTransform: 'capitalize' }}>{serviceType}</span>
             {serviceType === 'express' && <span className="tag-express">EXPRESS</span>}
           </dd>
         </div>
-        <div><dt>Charge</dt><dd>₹{charge}</dd></div>
+        <div><dt><Icon name="rupee" size={16} />Charge</dt><dd>₹{charge}</dd></div>
       </dl>
       {status === 'booked' && (
-        <button className="btn btn-danger" onClick={() => onCancel(trackingId)}>Cancel</button>
+        <button className="btn btn-danger btn-block" onClick={() => onCancel(trackingId)}>
+          <Icon name="xcircle" size={17} />Cancel Parcel
+        </button>
       )}
     </article>
   );
