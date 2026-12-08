@@ -1,13 +1,29 @@
-﻿# SwiftParcel - Courier Booking & Tracking System
+# SwiftParcel - Courier Booking & Tracking System
 
-ITUE301 practical examination (roll no. 25dit084, Set A). Customers book and track parcels, delivery agents move parcels through the delivery flow, and hub data is served from an in-memory cache.
+**Roll no.:** D25DIT084 · **Repository:** https://github.com/d25dit084-eng/ITUE301_PRAC_SET_A
+
+ITUE301 practical examination (roll no. D25DIT084, Set A). Customers book and track parcels, delivery agents move parcels through the delivery flow, and hub data is served from an in-memory cache.
 
 **Stack:** React 19 (Vite) · React Router · Express 5 · MongoDB + Mongoose · jsonwebtoken · bcrypt · node-cache · Node.js `EventEmitter`
 
 ```
-backend/   Express API   (config, models, controllers, routes, middleware, events, listeners, utils, test)
-frontend/  React app     (components, pages, context, api)
-docs/evidence/  Build output, network log, cache timings, notify log, API test run
+backend/
+  config/        MongoDB connection
+  models/        Customer, Hub, Parcel (Mongoose schemas)
+  controllers/   auth, hub, parcel business logic
+  routes/        /api/v1 routers
+  middleware/    requestLogger, authGuard, authorize, validateParcel, errorHandler (404 + global)
+  events/        parcelEvents.js (shared EventEmitter)
+  listeners/     notificationListener.js
+  utils/         cache, charge, trackingId, seed
+  test/          smoke.js (API checks), measure.js (cache timings)
+frontend/src/
+  components/    NavBar, ParcelCard, ProtectedRoute
+  pages/         LoginPage, BookParcelPage, MyParcelsPage, AgentPanel (lazy)
+  context/       AuthContext
+  api/           fetch client
+docs/evidence/   Build output, network log, cache timings, notify log, API test run
+report/          Final PDF report and screenshots
 ```
 
 ## MongoDB setup
@@ -88,7 +104,7 @@ Measured with `backend/test/measure.js` (3 MISS then 3 HIT; each MISS is forced 
 | 3 | 5.03 | 3.43 |
 | **Average** | **6.18** | **4.00** |
 
-HITs were faster on average (about 35%) because they skip the MongoDB query. The gap is small here because the collection has only 4 documents and the server is local, but it grows with collection size and database latency.
+HITs averaged about 35% faster than MISSes because they skip the MongoDB query, although the gap is small here since the collection has only 4 documents and the database is local.
 
 ### (c) Event-driven notification
 `events/parcelEvents.js` exports one shared `EventEmitter` subclass instance. `POST /parcels` emits `parcel-booked` after saving; `listeners/notificationListener.js` (registered once in `server.js`) simulates a 2 s SMS inside `try/catch`. Log evidence (`docs/evidence/notify-evidence.log`) - the 201 response is logged before `[NOTIFY] done`:
@@ -100,7 +116,11 @@ HITs were faster on average (about 35%) because they skip the MongoDB query. The
 ```
 
 ### (d) Scaling analysis (3 instances behind a load balancer)
-`node-cache` lives in each process's memory, so each of the 3 instances holds its own copy: an agent's `PATCH /hubs/:id` only clears the cache on the instance that handled it, and the other two keep serving stale hubs for up to 60 s. The in-process `EventEmitter` only reaches listeners in the same process, so an event cannot be shared or retried, and it is lost if that instance crashes during the 2 s delay. Stateless design means any instance can serve any request with shared state kept outside the process: replace node-cache with a shared cache such as Redis (one `hubs:all` key, one `DEL` invalidates for everyone), and replace the emitter with a durable message queue (e.g. RabbitMQ, or BullMQ on Redis) so a worker processes notifications independently of the API instances.
+With 3 instances, `node-cache` lives in each process's own memory, so an agent's `PATCH /hubs/:id` clears the cache on one instance only and the other two serve stale hubs for up to 60 s.
+An in-process `EventEmitter` only reaches listeners in the same process, so events are not shared between instances and are lost if that instance crashes during the 2 s notification.
+Replace node-cache with a shared cache such as Redis (one `hubs:all` key, one `DEL` invalidates it for all instances).
+Replace the emitter with a durable message broker such as RabbitMQ or Redis Streams, so a separate worker processes notifications independently of the API instances.
+With state held in external shared infrastructure, any instance can serve any request, which is what keeps the backend stateless and horizontally scalable.
 
 ## Features checklist
 - Login/Register, protected routes (`/book`, `/my-parcels`), role-guarded lazy `/agent`, auth state in Context (persisted in `localStorage`)

@@ -7,7 +7,8 @@ function validateParcel(req, res, next) {
 
   if (!originHubId || typeof originHubId !== 'string') errors.push('originHubId is required');
   if (typeof destinationCity !== 'string' || !destinationCity.trim()) errors.push('destinationCity must be a non-empty string');
-  if (weightKg === '' || weightKg === null || weightKg === undefined || typeof weightKg === 'boolean' || Number.isNaN(Number(weightKg))) {
+  const w = typeof weightKg === 'string' && weightKg.trim() !== '' ? Number(weightKg) : weightKg;
+  if (typeof w !== 'number' || !Number.isFinite(w)) {
     errors.push('weightKg must be a number');
   }
   if (serviceType !== undefined && !SERVICE_TYPES.includes(serviceType)) {
