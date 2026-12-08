@@ -13,13 +13,14 @@ const shots = [
   ['01-my-parcels', 'MyParcelsPage in the browser: multiple ParcelCards, coloured status badges and the status filter.'],
   ['02-post-parcel-201', 'POST /api/v1/parcels returning HTTP 201 with the server-generated trackingId.'],
   ['03-error-handling', 'Task 4 error handling: HTTP 400/409 with a meaningful JSON error message.'],
-  ['04-lazy-loading', 'Production build output with the separate AgentPanel chunk, and the Network tab (Slow 3G) loading it only on /agent.'],
+  [['04a-build-output', '04b-network-slow3g'], 'Production build output showing the separate AgentPanel chunk (top), and the DevTools Network tab on Slow 3G loading that chunk only when /agent is opened (bottom).'],
   ['05-cache-miss-hit', 'GET /api/v1/hubs: X-Cache MISS followed by X-Cache HIT.'],
   ['06-notify-console', 'Backend console: POST request log line appears before [NOTIFY] done.'],
   ['07-mongodb-compass', 'MongoDB Compass: saved Parcel document in the parcels collection.'],
 ];
 const find = (base) => ['.png', '.jpg', '.jpeg', '.webp'].map((e) => path.join(ev, base + e)).find(fs.existsSync);
-const missing = shots.filter(([b]) => !find(b)).map(([b]) => b);
+const bases = (b) => (Array.isArray(b) ? b : [b]);
+const missing = shots.flatMap(([b]) => bases(b)).filter((b) => !find(b));
 const mime = (f) => (f.endsWith('.png') ? 'png' : f.endsWith('.webp') ? 'webp' : 'jpeg');
 const figs = shots.map(([b, cap], i) => {
   const f = find(b);
