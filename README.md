@@ -60,7 +60,7 @@ It does not reach Level 3 because responses do not include hypermedia links (HAT
 | Build | Main JS bundle (`index-*.js`) | Gzip | Separate chunk |
 |---|---|---|---|
 | Before lazy loading (AgentPanel imported statically) | 270.54 kB | 85.66 kB | none |
-| After lazy loading | 271.00 kB | 86.07 kB | `AgentPanel-*.js` 1.58 kB (0.74 kB gzip) |
+| After lazy loading | 271.12 kB | 86.09 kB | `AgentPanel-*.js` 1.58 kB (0.74 kB gzip) |
 
 Raw build output: `docs/evidence/build-before.txt`, `docs/evidence/build-after.txt`.  
 Network log showing the chunk is requested only after opening `/agent`: `docs/evidence/network-lazy-chunk.txt`.
@@ -107,7 +107,8 @@ HITs were faster on average (about 35%) because they skip the MongoDB query. The
 - Reusable presentational `ParcelCard` (status pill colour map, EXPRESS tag, Cancel only when `booked`)
 - Live "Estimated charge" derived during render (not stored in state)
 - Loading / error / empty states, client-side status filter, cancel updates state from the response without re-fetch, 401 -> logout + redirect
-- Agent Panel: move parcels forward one step at a time
+- Agent Panel: move parcels forward one step at a time; role-based redirects (agents never land on customer pages)
+- Dark glassmorphism UI; status pills: blue booked, yellow in-transit, purple out-for-delivery, green delivered, red cancelled
 
 ## Known limitations
 - Screenshots for Task 2(b)/(c) (build output, DevTools Network on Slow 3G) must be captured manually; text logs of both are in `docs/evidence/`.

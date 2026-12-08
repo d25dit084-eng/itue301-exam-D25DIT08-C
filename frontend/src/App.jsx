@@ -15,8 +15,8 @@ export default function App() {
       <NavBar />
       <Routes>
         <Route path="/" element={<LoginPage />} />
-        <Route path="/book" element={<ProtectedRoute><BookParcelPage /></ProtectedRoute>} />
-        <Route path="/my-parcels" element={<ProtectedRoute><MyParcelsPage /></ProtectedRoute>} />
+        <Route path="/book" element={<ProtectedRoute role="customer" fallback="/agent"><BookParcelPage /></ProtectedRoute>} />
+        <Route path="/my-parcels" element={<ProtectedRoute role="customer" fallback="/agent"><MyParcelsPage /></ProtectedRoute>} />
         <Route
           path="/agent"
           element={

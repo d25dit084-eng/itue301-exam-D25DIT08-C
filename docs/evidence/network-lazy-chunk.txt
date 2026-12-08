@@ -2,7 +2,7 @@ Browser network log (production build served by `vite preview`, logged in as age
 Page load at "/" requests only the main bundle; AgentPanel chunk is requested only after navigating to /agent:
 
 GET http://localhost:4173/                          -> 200
-GET http://localhost:4173/assets/index-wQsJU0hK.js   -> 200   (main bundle, 271.00 kB)
+GET http://localhost:4173/assets/index-wQsJU0hK.js   -> 200   (main bundle, 271.00 kB; before UI restyle)
 GET http://localhost:4173/assets/index-hUFesBRV.css  -> 200
 POST http://localhost:5000/api/v1/auth/login         -> 200
 GET http://localhost:4173/assets/AgentPanel-BDY2JZTC.js -> 200   (lazy chunk, 1.58 kB, fetched on entering /agent)

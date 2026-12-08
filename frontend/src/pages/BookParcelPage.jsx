@@ -74,7 +74,7 @@ export default function BookParcelPage() {
             <label className="radio"><input type="radio" name="serviceType" value="standard" checked={form.serviceType === 'standard'} onChange={set} /> Standard</label>
             <label className="radio"><input type="radio" name="serviceType" value="express" checked={form.serviceType === 'express'} onChange={set} /> Express (×1.5)</label>
           </fieldset>
-          <p className="estimate">Estimated charge: <strong>₹{estimate ?? '___'}</strong></p>
+          <p className="estimate"><span>Estimated charge:</span><strong>₹{estimate ?? "___"}</strong></p>
           {error && <p className="error" role="alert">{error}</p>}
           <button className="btn btn-primary" disabled={submitting}>{submitting ? 'Booking…' : 'Book parcel'}</button>
         </form>

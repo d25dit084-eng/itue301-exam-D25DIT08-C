@@ -8,8 +8,8 @@ transforming...
 rendering chunks...
 computing gzip size...
 dist/index.html                       0.40 kB │ gzip:  0.27 kB
-dist/assets/index-hUFesBRV.css        3.96 kB │ gzip:  1.39 kB
-dist/assets/AgentPanel-BDY2JZTC.js    1.58 kB │ gzip:  0.74 kB
-dist/assets/index-wQsJU0hK.js       271.00 kB │ gzip: 86.07 kB
+dist/assets/index-CnhH1it7.css        7.35 kB │ gzip:  2.35 kB
+dist/assets/AgentPanel-BOzWfEhV.js    1.58 kB │ gzip:  0.74 kB
+dist/assets/index-BE20nF1C.js       271.12 kB │ gzip: 86.09 kB
 
-✓ built in 296ms
+✓ built in 234ms
