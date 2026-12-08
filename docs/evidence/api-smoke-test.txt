@@ -1,0 +1,31 @@
+PASS  register 201, role forced to customer 
+PASS  duplicate email -> 409 Duplicate value: email already exists
+PASS  validation error -> 400 with list ["Name is required","Email is not valid"]
+PASS  bad login -> 401 
+PASS  login 200 + token 
+PASS  agent login 
+PASS  hubs first call MISS HIT
+PASS  hubs second call HIT 
+PASS  no token -> 401 
+PASS  bad token -> 401 
+PASS  customer toggling hub -> 403 
+PASS  empty destination -> 400 
+PASS  non-numeric weight -> 400 
+PASS  weight 99 -> 400 (schema max) ["Weight cannot exceed 30 kg"]
+PASS  invalid ObjectId -> 400 (CastError) Invalid _id: xyz
+PASS  non-operational hub -> 400 Origin hub does not exist or is not operational
+PASS  book express 2kg -> 201, charge 135 (client charge ignored) SP17967174364977979
+PASS  my parcels populated 
+PASS  agent cancelling (not owner) -> 403 
+PASS  skip status -> 400 Invalid status move: booked -> delivered. Next allowed status is in-transit
+PASS  customer updating status -> 403 
+PASS  booked -> in-transit 
+PASS  cancel after in-transit -> 400 
+PASS  backward move -> 400 
+PASS  standard 1kg charge 70 
+PASS  owner cancels booked parcel 
+PASS  agent toggles hub 
+PASS  after toggle -> MISS with updated hub 
+PASS  unknown route -> 404 JSON 
+
+29 passed, 0 failed
